@@ -1,0 +1,12 @@
+# Local settings
+.claude/
+
+# Binary assets (stored elsewhere)
+*.glb
+*.png
+*.pdf
+
+# Environment
+.env
+.env.local
+.env.*.local

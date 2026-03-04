@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Retro Pixel Pastel palette */
+  --color-mint: #A8E6CF;
+  --color-mint-light: #D4F5E6;
+  --color-mint-dark: #6BC4A6;
+
+  --color-lavender: #C3B1E1;
+  --color-lavender-light: #E8DFF5;
+  --color-lavender-dark: #9B7FC7;
+
+  --color-peach: #FFCBA4;
+  --color-peach-light: #FFE4CC;
+  --color-peach-dark: #F4A261;
+
+  --color-cream: #FFF8F0;
+  --color-cream-dark: #F5EDE3;
+  --color-gray-900: #1A1714;
+  --color-gray-600: #7A7268;
+  --color-gray-200: #E8E4DF;
+
+  --color-background: #FFF8F0;
+  --color-foreground: #1A1714;
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gray-200);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray-600);
+}
+
+/* Selection */
+::selection {
+  background: rgba(168, 230, 207, 0.4);
+  color: var(--color-foreground);
+}
+
+/* Pixel shadow utility */
+.pixel-shadow {
+  box-shadow: 4px 4px 0px var(--color-gray-200);
+}
+.pixel-shadow-hover:hover {
+  box-shadow: 6px 6px 0px var(--color-gray-200);
+  transform: translate(-2px, -2px);
+}
+
+/* Glow animation for Master rank */
+@keyframes rank-glow {
+  0%, 100% { box-shadow: 0 0 8px currentColor; }
+  50% { box-shadow: 0 0 20px currentColor; }
+}

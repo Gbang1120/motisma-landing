@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "title": "Motisma — AI Referee for Pokémon TCG",
+    "description": "Turn every physical Pokémon TCG game into an official, AI-refereed match with worldwide Elo rankings."
+  },
+  "nav": {
+    "home": "Home",
+    "leaderboard": "Leaderboard",
+    "blog": "Blog",
+    "login": "Login",
+    "register": "Sign up",
+    "dashboard": "Dashboard"
+  },
+  "hero": {
+    "title": "Your games finally count.",
+    "subtitle": "Motisma turns every physical Pokémon TCG duel into an official AI-refereed match with global Elo rankings.",
+    "cta_waitlist": "Join the waitlist",
+    "cta_learn": "How it works",
+    "players_count": "players already signed up"
+  },
+  "problem": {
+    "title": "The problem",
+    "stat1": "90%",
+    "stat1_desc": "of Pokémon TCG games count for nothing",
+    "stat2": "0",
+    "stat2_desc": "global ranking accessible to casual players",
+    "stat3": "15 min",
+    "stat3_desc": "minimum travel to find an opponent"
+  },
+  "solution": {
+    "title": "The Motisma solution",
+    "pillar1_title": "AI Referee",
+    "pillar1_desc": "Our AI supervises your game in real-time, validates actions and detects errors.",
+    "pillar2_title": "Global Ranking",
+    "pillar2_desc": "Every match changes your Elo. Climb from Bronze to Master and become the best.",
+    "pillar3_title": "Competitive Ecosystem",
+    "pillar3_desc": "Tournaments, local leagues, partner shops. A unified competitive world."
+  },
+  "howItWorks": {
+    "title": "How it works",
+    "step1_title": "Scan your deck",
+    "step1_desc": "Register your deck by scanning your cards or pasting your list.",
+    "step2_title": "Find an opponent",
+    "step2_desc": "Share a QR code or PIN with your opponent, in person.",
+    "step3_title": "Play your game",
+    "step3_desc": "The AI referees your duel in real-time and records every action.",
+    "step4_title": "Progress",
+    "step4_desc": "Your Elo evolves, your rank climbs, your stats grow."
+  },
+  "features": {
+    "title": "Features",
+    "f1": "Global Elo Ranking",
+    "f2": "Real-time AI Refereeing",
+    "f3": "Automatic Deck Scanning",
+    "f4": "Public Player Profile",
+    "f5": "Match History",
+    "f6": "Built-in Anti-cheat",
+    "f7": "Multilingual (FR, EN, DE)",
+    "f8": "Tournaments & Leagues"
+  },
+  "ranks": {
+    "title": "Ranking System",
+    "subtitle": "Climb the ladder and prove your worth"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "q1": "Is Motisma free?",
+    "a1": "Yes, Motisma is free with 10 ranked matches per month. The Pro subscription unlocks unlimited matches and advanced stats.",
+    "q2": "How does the AI referee work?",
+    "a2": "Our AI analyzes the video stream of your game to detect played cards, verify rules and record every action. On the web app, it uses a mutual confirmation system.",
+    "q3": "Is my data protected?",
+    "a3": "Yes. Motisma complies with GDPR. No biometric data is stored. You can delete your account and all data at any time.",
+    "q4": "Can I play with cards in another language?",
+    "a4": "Yes! Motisma supports cards in French, English, German, Spanish, Italian and Japanese.",
+    "q5": "Is there a mobile app?",
+    "a5": "The Flutter mobile app is in development. Meanwhile, the web app lets you play from any browser."
+  },
+  "waitlist": {
+    "title": "Join the arena",
+    "subtitle": "Sign up to be among the first to test Motisma.",
+    "email": "Your email",
+    "city": "Your city",
+    "format": "Preferred format",
+    "submit": "Sign me up",
+    "success": "You're in! We'll contact you soon.",
+    "error": "An error occurred. Please try again."
+  },
+  "footer": {
+    "tagline": "The global Pokémon TCG arena.",
+    "legal": "Legal",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "blog": "Blog",
+    "leaderboard": "Leaderboard",
+    "discord": "Discord",
+    "copyright": "© 2026 Motisma. All rights reserved."
+  },
+  "auth": {
+    "login_title": "Login",
+    "register_title": "Create an account",
+    "email": "Email",
+    "password": "Password",
+    "confirm_password": "Confirm password",
+    "username": "Username",
+    "login_button": "Log in",
+    "register_button": "Sign up",
+    "forgot_password": "Forgot password?",
+    "no_account": "Don't have an account?",
+    "has_account": "Already have an account?",
+    "or_continue_with": "Or continue with",
+    "google": "Google",
+    "email_sent": "A confirmation email has been sent.",
+    "reset_sent": "A password reset email has been sent."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome",
+    "your_rank": "Your rank",
+    "your_elo": "Your Elo",
+    "matches": "Matches",
+    "wins": "Wins",
+    "losses": "Losses",
+    "win_rate": "Win rate",
+    "streak": "Current streak",
+    "recent_matches": "Recent matches",
+    "no_matches": "No matches played yet. Start your first game!",
+    "play": "Play",
+    "decks": "My decks",
+    "history": "History",
+    "leaderboard": "Leaderboard",
+    "settings": "Settings"
+  },
+  "match": {
+    "create": "Create a match",
+    "join": "Join a match",
+    "lobby_code": "Lobby code",
+    "format": "Format",
+    "select_deck": "Select your deck",
+    "waiting": "Waiting for an opponent...",
+    "share_code": "Share this code with your opponent",
+    "start": "Start",
+    "confirm_result": "Confirm the result",
+    "who_won": "Who won?",
+    "i_won": "I won",
+    "opponent_won": "My opponent won",
+    "draw": "Draw",
+    "waiting_confirmation": "Waiting for opponent's confirmation...",
+    "result_confirmed": "Result confirmed!",
+    "disputed": "Conflicting results — match sent for review."
+  },
+  "deck": {
+    "my_decks": "My decks",
+    "new_deck": "New deck",
+    "deck_name": "Deck name",
+    "format": "Format",
+    "archetype": "Archetype",
+    "paste_list": "Paste your deck list here",
+    "paste_hint": "Format: 4 Charizard ex SV3 54",
+    "validate": "Validate deck",
+    "save": "Save",
+    "cards": "cards",
+    "valid": "Valid",
+    "invalid": "Not valid",
+    "matches": "matches",
+    "win_rate": "win rate"
+  },
+  "leaderboard": {
+    "title": "Global Leaderboard",
+    "global": "Global",
+    "country": "By country",
+    "city": "By city",
+    "rank": "#",
+    "player": "Player",
+    "elo": "Elo",
+    "matches": "Matches",
+    "win_rate": "Win%",
+    "tier": "Rank"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Retry",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "next": "Next",
+    "search": "Search",
+    "no_results": "No results"
+  }
+}
