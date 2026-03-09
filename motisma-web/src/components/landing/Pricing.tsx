@@ -1,11 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Check, Zap, Crown } from "lucide-react";
+import { Check, Zap, Crown, Loader2 } from "lucide-react";
 import Button from "@/components/ui/Button";
 
 const plans = [
   {
+    key: "free" as const,
     name: "Gratuit",
     price: "0",
     description: "Pour decouvrir et jouer en casual",
@@ -21,8 +23,10 @@ const plans = [
     ],
     cta: "Commencer gratuitement",
     popular: false,
+    priceId: null,
   },
   {
+    key: "pro" as const,
     name: "Pro",
     price: "4.99",
     period: "/mois",
@@ -43,8 +47,10 @@ const plans = [
     ],
     cta: "Devenir Pro",
     popular: true,
+    priceId: process.env.NEXT_PUBLIC_STRIPE_PRO_PRICE_ID || null,
   },
   {
+    key: "league" as const,
     name: "Ligue",
     price: "14.99",
     period: "/mois",
@@ -64,10 +70,47 @@ const plans = [
     ],
     cta: "Creer ma ligue",
     popular: false,
+    priceId: process.env.NEXT_PUBLIC_STRIPE_LEAGUE_PRICE_ID || null,
   },
 ];
 
 export default function Pricing() {
+  const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
+
+  async function handleSubscribe(planKey: string, priceId: string | null) {
+    if (!priceId) {
+      // Free plan — redirect to waitlist/register
+      window.location.href = "#waitlist";
+      return;
+    }
+
+    setLoadingPlan(planKey);
+    try {
+      const res = await fetch("/api/stripe/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ priceId }),
+      });
+
+      const data = await res.json();
+
+      if (data.url) {
+        window.location.href = data.url;
+      } else if (data.error) {
+        // User not authenticated — redirect to register
+        if (res.status === 401) {
+          window.location.href = "/auth/register";
+        } else {
+          alert(data.error);
+        }
+      }
+    } catch {
+      alert("Erreur de connexion. Reessaie.");
+    } finally {
+      setLoadingPlan(null);
+    }
+  }
+
   return (
     <section id="pricing" className="px-4 py-24 sm:px-6 lg:px-8 bg-[#FFF8F0]">
       <div className="mx-auto max-w-5xl">
@@ -143,14 +186,17 @@ export default function Pricing() {
                 ))}
               </ul>
 
-              <a href="#waitlist">
-                <Button
-                  className="w-full"
-                  variant={plan.popular ? "primary" : "secondary"}
-                >
-                  {plan.cta}
-                </Button>
-              </a>
+              <Button
+                className="w-full"
+                variant={plan.popular ? "primary" : "secondary"}
+                onClick={() => handleSubscribe(plan.key, plan.priceId)}
+                disabled={loadingPlan === plan.key}
+              >
+                {loadingPlan === plan.key ? (
+                  <Loader2 size={16} className="animate-spin" />
+                ) : null}
+                {plan.cta}
+              </Button>
             </motion.div>
           ))}
         </div>

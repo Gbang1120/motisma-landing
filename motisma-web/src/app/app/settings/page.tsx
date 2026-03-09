@@ -62,6 +62,8 @@ function SettingsContent() {
   const [copied, setCopied] = useState(false);
   const [disconnecting, setDisconnecting] = useState<string | null>(null);
   const [toast, setToast] = useState<{ open: boolean; message: string; type: "success" | "error" | "info" | "warning" }>({ open: false, message: "", type: "info" });
+  const [subscription, setSubscription] = useState<{ plan: string; status: string; current_period_end: string | null; cancel_at_period_end: boolean } | null>(null);
+  const [portalLoading, setPortalLoading] = useState(false);
 
   const fetchLinkedAccounts = useCallback(async () => {
     if (!user) return;
@@ -83,6 +85,15 @@ function SettingsContent() {
     if (profile?.streamer_overlay_key) {
       setOverlayKey(profile.streamer_overlay_key);
     }
+
+    // Fetch subscription
+    const { data: sub } = await supabase
+      .from("subscriptions")
+      .select("plan, status, current_period_end, cancel_at_period_end")
+      .eq("user_id", user.id)
+      .single();
+
+    if (sub) setSubscription(sub);
   }, [user]);
 
   useEffect(() => {
@@ -100,6 +111,14 @@ function SettingsContent() {
     }
     if (error) {
       setToast({ open: true, message: `Erreur de connexion: ${error}`, type: "error" });
+    }
+    const payment = searchParams.get("payment");
+    if (payment === "success") {
+      setToast({ open: true, message: "Abonnement active avec succes !", type: "success" });
+      fetchLinkedAccounts(); // Refresh subscription too
+    }
+    if (payment === "cancelled") {
+      setToast({ open: true, message: "Paiement annule.", type: "info" });
     }
   }, [searchParams, fetchLinkedAccounts]);
 
@@ -148,6 +167,20 @@ function SettingsContent() {
     router.push("/");
   }
 
+  async function openBillingPortal() {
+    setPortalLoading(true);
+    try {
+      const res = await fetch("/api/stripe/portal", { method: "POST" });
+      const data = await res.json();
+      if (data.url) window.location.href = data.url;
+      else setToast({ open: true, message: data.error || "Erreur", type: "error" });
+    } catch {
+      setToast({ open: true, message: "Erreur de connexion.", type: "error" });
+    } finally {
+      setPortalLoading(false);
+    }
+  }
+
   const isConnected = (platform: string) =>
     linkedAccounts.some((a) => a.platform === platform);
 
@@ -171,6 +204,50 @@ function SettingsContent() {
             <span className="font-mono text-xs text-[#7A7268]">
               {user?.id?.slice(0, 8)}...
             </span>
+          </div>
+        </div>
+      </Card>
+
+      {/* Subscription */}
+      <Card className="p-6">
+        <h2 className="text-lg font-bold mb-4">Abonnement</h2>
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm font-medium text-[#1A1714]">
+                Plan actuel :{" "}
+                <span className={`font-bold ${
+                  subscription?.plan === "pro" ? "text-[#9B7FC7]" :
+                  subscription?.plan === "league" ? "text-[#F4A261]" :
+                  "text-[#6BC4A6]"
+                }`}>
+                  {subscription?.plan === "pro" ? "Pro" :
+                   subscription?.plan === "league" ? "Ligue" :
+                   "Gratuit"}
+                </span>
+              </p>
+              {subscription?.current_period_end && subscription.plan !== "free" && (
+                <p className="text-xs text-[#7A7268] mt-1">
+                  {subscription.cancel_at_period_end
+                    ? `Expire le ${new Date(subscription.current_period_end).toLocaleDateString("fr-FR")}`
+                    : `Renouvellement le ${new Date(subscription.current_period_end).toLocaleDateString("fr-FR")}`}
+                </p>
+              )}
+            </div>
+            {subscription?.plan && subscription.plan !== "free" ? (
+              <Button
+                variant="secondary"
+                size="sm"
+                loading={portalLoading}
+                onClick={openBillingPortal}
+              >
+                Gerer
+              </Button>
+            ) : (
+              <a href="/#pricing">
+                <Button size="sm">Passer Pro</Button>
+              </a>
+            )}
           </div>
         </div>
       </Card>
