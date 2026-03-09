@@ -2,7 +2,7 @@
 
 import { useState, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mic, MicOff, Search, Volume2, VolumeX, Stethoscope } from "lucide-react";
+import { Camera, Mic, MicOff, Search, Volume2, VolumeX, Stethoscope, Loader2 } from "lucide-react";
 import Button from "@/components/ui/Button";
 
 // --- Types ---
@@ -130,7 +130,9 @@ export default function DeckDoctor() {
   const [activeTab, setActiveTab] = useState<"types" | "matchups" | "reco">("types");
   const [isListening, setIsListening] = useState(false);
   const [voiceEnabled, setVoiceEnabled] = useState(true);
+  const [scanning, setScanning] = useState(false);
   const recognitionRef = useRef<SpeechRecognition | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   // --- Voice input ---
   const startListening = useCallback(() => {
@@ -178,6 +180,57 @@ export default function DeckDoctor() {
   const stopListening = useCallback(() => {
     recognitionRef.current?.stop();
     setIsListening(false);
+  }, []);
+
+  // --- Camera scan ---
+  const handleImageCapture = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Reset input so same file can be re-selected
+    e.target.value = "";
+
+    if (!file.type.startsWith("image/")) {
+      setError("Le fichier doit etre une image (JPEG, PNG, etc.).");
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      setError("Image trop volumineuse (max 10 Mo).");
+      return;
+    }
+
+    setScanning(true);
+    setError(null);
+
+    try {
+      const base64 = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result as string);
+        reader.onerror = () => reject(new Error("Impossible de lire le fichier"));
+        reader.readAsDataURL(file);
+      });
+
+      const res = await fetch("/api/deck-doctor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: base64 }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.error || "Erreur lors du scan");
+      }
+
+      const data = await res.json();
+      if (data.scanned_decklist) {
+        setDecklist((prev) => prev ? prev + "\n" + data.scanned_decklist : data.scanned_decklist);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Erreur lors du scan photo");
+    } finally {
+      setScanning(false);
+    }
   }, []);
 
   // --- Voice output ---
@@ -290,7 +343,7 @@ export default function DeckDoctor() {
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-[#1A1714]">Deck Doctor</h2>
           <p className="mt-4 text-[#7A7268] max-w-xl mx-auto">
-            Colle ta decklist et recois un diagnostic complet : score, faiblesses, matchups meta et recommandations.
+            Colle ta decklist, dicte-la au micro ou prends ton deck en photo — recois un diagnostic complet : score, faiblesses, matchups meta et recommandations.
           </p>
         </motion.div>
 
@@ -310,17 +363,42 @@ export default function DeckDoctor() {
                 placeholder={"4 Charizard ex OBF 125\n3 Charmeleon OBF 27\n4 Charmander OBF 26\n12 Fire Energy SVE 2\n..."}
                 className="w-full h-64 rounded-lg border border-[#E8E4DF] bg-white px-4 py-3 font-mono text-sm text-[#1A1714] placeholder:text-[#B8B0A6] focus:border-[#A8E6CF] focus:outline-none focus:ring-1 focus:ring-[#A8E6CF]/50 resize-none pixel-shadow"
               />
-              <button
-                onClick={isListening ? stopListening : startListening}
-                className={`absolute top-3 right-3 p-2 rounded-full transition-all cursor-pointer ${
-                  isListening
-                    ? "bg-[#C3B1E1] text-white animate-pulse"
-                    : "bg-[#E8DFF5] text-[#9B7FC7] hover:bg-[#C3B1E1] hover:text-white"
-                }`}
-                title={isListening ? "Arreter l'ecoute" : "Dicter ta decklist"}
-              >
-                {isListening ? <MicOff size={18} /> : <Mic size={18} />}
-              </button>
+              <div className="absolute top-3 right-3 flex gap-1.5">
+                {/* Camera scan button */}
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  onChange={handleImageCapture}
+                  className="hidden"
+                />
+                <button
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={scanning}
+                  className={`p-2 rounded-full transition-all cursor-pointer ${
+                    scanning
+                      ? "bg-[#6BC4A6] text-white animate-pulse"
+                      : "bg-[#D4F5E6] text-[#6BC4A6] hover:bg-[#6BC4A6] hover:text-white"
+                  }`}
+                  title="Scanner ton deck avec l'appareil photo"
+                >
+                  {scanning ? <Loader2 size={18} className="animate-spin" /> : <Camera size={18} />}
+                </button>
+
+                {/* Mic button */}
+                <button
+                  onClick={isListening ? stopListening : startListening}
+                  className={`p-2 rounded-full transition-all cursor-pointer ${
+                    isListening
+                      ? "bg-[#C3B1E1] text-white animate-pulse"
+                      : "bg-[#E8DFF5] text-[#9B7FC7] hover:bg-[#C3B1E1] hover:text-white"
+                  }`}
+                  title={isListening ? "Arreter l'ecoute" : "Dicter ta decklist"}
+                >
+                  {isListening ? <MicOff size={18} /> : <Mic size={18} />}
+                </button>
+              </div>
             </div>
 
             {/* Example decks */}
@@ -547,7 +625,7 @@ export default function DeckDoctor() {
                 <div className="text-center px-8">
                   <Stethoscope size={48} className="text-[#E8E4DF] mx-auto mb-4" />
                   <p className="text-[#7A7268]">
-                    Colle ta decklist a gauche et clique sur &quot;Diagnostiquer&quot; pour recevoir ton analyse complete.
+                    Colle ta decklist, prends une photo de tes cartes ou dicte-la au micro, puis clique sur &quot;Diagnostiquer&quot;.
                   </p>
                 </div>
               </motion.div>

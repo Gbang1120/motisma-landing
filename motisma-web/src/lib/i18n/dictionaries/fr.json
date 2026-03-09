@@ -12,11 +12,14 @@
     "dashboard": "Tableau de bord"
   },
   "hero": {
-    "title": "Tes parties comptent enfin.",
-    "subtitle": "Motisma transforme chaque duel Pokémon TCG physique en un match officiel, arbitré par IA, avec un classement mondial Elo.",
+    "badge": "Beta ouverte — Rejoins l'arene",
+    "title": "Deviens le meilleur dresseur",
+    "title_highlight": "Pokemon TCG",
+    "title_suffix": "du monde.",
+    "subtitle": "Ton arbitre IA. Ton classement mondial. Chaque duel compte.",
     "cta_waitlist": "Rejoindre la waitlist",
-    "cta_learn": "Comment ça marche",
-    "players_count": "joueurs déjà inscrits"
+    "cta_learn": "Comment ca marche",
+    "players_count": "joueurs deja inscrits"
   },
   "problem": {
     "title": "Le problème",
@@ -175,6 +178,19 @@
     "matches": "Matchs",
     "win_rate": "Win%",
     "tier": "Rang"
+  },
+  "liveLeaderboard": {
+    "live_badge": "LIVE — Classement en direct",
+    "title": "Top 20 Mondial",
+    "subtitle": "Les meilleurs dresseurs Pokemon TCG du monde, en temps reel.",
+    "stat_trainers": "Dresseurs actifs",
+    "stat_matches": "Matchs homologues",
+    "stat_countries": "Pays representes",
+    "col_trainer": "Dresseur",
+    "col_rank": "Rang",
+    "col_winrate": "Win %",
+    "matches_label": "matchs",
+    "cta": "Voir le classement complet"
   },
   "common": {
     "loading": "Chargement...",

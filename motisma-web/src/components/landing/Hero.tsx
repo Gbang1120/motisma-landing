@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import Image from "next/image";
 import Button from "@/components/ui/Button";
+import { useTranslation } from "@/lib/i18n/LocaleContext";
 
 const container = {
   hidden: { opacity: 0 },
@@ -107,6 +108,7 @@ function PhoneMockup() {
 }
 
 export default function Hero() {
+  const { t } = useTranslation();
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-[#FFF8F0] via-[#D4F5E6]/30 to-[#E8DFF5]/30 min-h-screen flex flex-col">
       {/* Main content */}
@@ -122,7 +124,7 @@ export default function Hero() {
             <motion.div variants={item} className="mb-6 inline-flex items-center gap-2 rounded-lg border border-[#C3B1E1]/40 bg-[#E8DFF5] px-4 py-1.5">
               <span className="text-sm">⚡</span>
               <span className="text-sm text-[#9B7FC7] font-medium">
-                Beta ouverte — Rejoins l&apos;arene
+                {t("hero.badge")}
               </span>
             </motion.div>
 
@@ -130,15 +132,16 @@ export default function Hero() {
               variants={item}
               className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-[#1A1714] uppercase"
             >
-              Ton arbitre IA pour le{" "}
-              <span className="text-[#F4A261]">Pokemon TCG</span>
+              {t("hero.title")}{" "}
+              <span className="text-[#F4A261]">{t("hero.title_highlight")}</span>{" "}
+              {t("hero.title_suffix")}
             </motion.h1>
 
             <motion.p
               variants={item}
               className="mt-6 text-lg text-[#7A7268] max-w-lg leading-relaxed"
             >
-              Chaque duel compte. Motisma observe, arbitre et enregistre tes parties physiques dans un classement mondial.
+              {t("hero.subtitle")}
             </motion.p>
 
             <motion.div
@@ -147,13 +150,13 @@ export default function Hero() {
             >
               <a href="#waitlist">
                 <Button size="lg">
-                  Rejoindre la beta
+                  {t("hero.cta_waitlist")}
                   <ArrowRight size={18} />
                 </Button>
               </a>
               <a href="#how-it-works">
                 <Button variant="secondary" size="lg">
-                  Voir comment ca marche
+                  {t("hero.cta_learn")}
                   <ChevronDown size={18} />
                 </Button>
               </a>

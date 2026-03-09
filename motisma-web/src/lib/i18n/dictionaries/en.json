@@ -12,8 +12,11 @@
     "dashboard": "Dashboard"
   },
   "hero": {
-    "title": "Your games finally count.",
-    "subtitle": "Motisma turns every physical Pokémon TCG duel into an official AI-refereed match with global Elo rankings.",
+    "badge": "Open beta — Join the arena",
+    "title": "Become the greatest",
+    "title_highlight": "Pokemon TCG",
+    "title_suffix": "trainer.",
+    "subtitle": "Your AI referee. Your global ranking. Every duel counts.",
     "cta_waitlist": "Join the waitlist",
     "cta_learn": "How it works",
     "players_count": "players already signed up"
@@ -175,6 +178,19 @@
     "matches": "Matches",
     "win_rate": "Win%",
     "tier": "Rank"
+  },
+  "liveLeaderboard": {
+    "live_badge": "LIVE — Real-time ranking",
+    "title": "World Top 20",
+    "subtitle": "The best Pokemon TCG trainers in the world, updated in real-time.",
+    "stat_trainers": "Active trainers",
+    "stat_matches": "Official matches",
+    "stat_countries": "Countries represented",
+    "col_trainer": "Trainer",
+    "col_rank": "Rank",
+    "col_winrate": "Win %",
+    "matches_label": "matches",
+    "cta": "View full leaderboard"
   },
   "common": {
     "loading": "Loading...",

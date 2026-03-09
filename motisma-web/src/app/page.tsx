@@ -7,6 +7,7 @@ import HowItWorks from "@/components/landing/HowItWorks";
 import FeaturesGrid from "@/components/landing/FeaturesGrid";
 import StreamingSection from "@/components/landing/StreamingSection";
 import RankShowcase from "@/components/landing/RankShowcase";
+import LeaderboardPreview from "@/components/landing/LeaderboardPreview";
 import Pricing from "@/components/landing/Pricing";
 import FAQ from "@/components/landing/FAQ";
 import WaitlistForm from "@/components/landing/WaitlistForm";
@@ -26,6 +27,7 @@ export default function HomePage() {
         <FeaturesGrid />
         <StreamingSection />
         <RankShowcase />
+        <LeaderboardPreview />
         <Pricing />
         <FAQ />
         <WaitlistForm />
